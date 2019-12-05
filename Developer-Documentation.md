@@ -58,6 +58,18 @@ All entries and pages together with user settings are stored there. That also me
 This app is served as a PWA. That means its designed to work offline and generates a manifest.json to make it installable.
 
 ### Manifest.json
-It uses a webpack-plugin called [WebpackPwaManifest](https://www.npmjs.com/package/webpack-pwa-manifest)
+It uses a webpack-plugin called [WebpackPwaManifest](https://www.npmjs.com/package/webpack-pwa-manifest) that will create and inject a manifest.json based on the values passed inside the [webpack config](https://github.com/wc-guide/wc-guide-pwa/blob/master/webpack.config.babel.js#L169).
+
+### Service-Worker
+The service-worker.js is generated and injected using `GenerateSW` from [workbox-webpack-plugin](https://developers.google.com/web/tools/workbox/modules/workbox-webpack-plugin). Inside the [webpack config](https://github.com/wc-guide/wc-guide-pwa/blob/master/webpack.config.babel.js#L186) there are several runtime caching strategies in addition to the WorkBox default settings.
+
+## Content
+"dynamic" content is served from a [different repository](https://github.com/wc-guide/wc-guide-pwa-content/). The main idea is to have content that can be changed without requiring a rebuild of the whole app.
+
+Since the WC-Guide is multilingual, there is [one file that defines all possible languages](https://github.com/wc-guide/wc-guide-pwa-content/blob/master/languages.json). Each Language will then have a folder with all the pages as html-files and a `strings.json` for strings used inside the app: https://github.com/wc-guide/wc-guide-pwa-content/tree/master/lang/de
+
+### Translations
+Translations will be loaded only if needed: https://github.com/wc-guide/wc-guide-pwa/blob/master/src/app/i18n.js  
+Therefore it will create a request for the needed language files as soon as the user changes the language.
 
 
