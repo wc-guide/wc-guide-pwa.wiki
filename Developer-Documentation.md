@@ -16,7 +16,7 @@ root
 |  .env // if you use the .npm/deploy.js task you need do define the following env variables: FTP_USER, FTP_PASSWORD,  FTP_HOST, FTP_PORT, FTP_LOCALROOT (/../dist), FTP_REMOTEROOT
 |  app.json // global ap settings
 |  package.json // the package used for node and npm
-| webpack.config.babel.js // the webpack config written in es6
+|  webpack.config.babel.js // the webpack config written in es6
 ```
 ## Installation
 Make sure you have nodeJS and the package manager (npm) installed globally: [Download](https://nodejs.org/en/download/)  
@@ -34,5 +34,30 @@ There are several tasks configured:
 * `npm update`: runs .npm/updatePackage.js script. It basicly just updates the package.json version and the version inside the src/version.json
 * `npm deploy`: it updates the version, runs the production build and uploads everything to the FTP Server (.npm/deploy.js)
 
+## Basic principles
+* This project does not use any type-system. So it's plan JavaScript (es6). 
+* [Babel](https://babeljs.io/) width `@babel/preset-env` is used to provide a es5 fallback for older browsers.
+
+## VueJS
+The Project is based on [vueJS 2](https://vuejs.org/) and uses the [template syntaxt](https://vuejs.org/v2/guide/syntax.html) where each component has it's own file. 
+
+Additionally it uses mainly the following libraries:
+* **[Vue Router](https://router.vuejs.org/)**: for routing
+* **[Vuex](https://vuex.vuejs.org/)**: global state management
+* **[Vue I18n](https://kazupon.github.io/vue-i18n/)**: Translation management
+
+## Offline first approach
+The app tries to follow an offline-first approach. That means, the main functionielities should work even if the use is offline. Therefore it creates a service-worker (more on the PWA-topic) and also uses the indexedDB.
+
+### IndexedDB
+IndexedDB is a Non-relational database (an Object Store) inside the Browser.  
+This app uses [idb](https://www.npmjs.com/package/idb) as an abstraction layer on top of the indexedDB: https://github.com/wc-guide/wc-guide-pwa/blob/master/src/app/store/storeDB.js  
+All entries and pages together with user settings are stored there. That also means that whenever the user requests data, the data inside the indexedDB will be returned first and afterwards it will pass the request to the network (instant response). 
+
+## PWA
+This app is served as a PWA. That means its designed to work offline and generates a manifest.json to make it installable.
+
+### Manifest.json
+It uses a webpack-plugin called [WebpackPwaManifest](https://www.npmjs.com/package/webpack-pwa-manifest)
 
 
